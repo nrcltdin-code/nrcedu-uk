@@ -67,11 +67,12 @@ export function ContactForm({ contact }: { contact: ContactSettings }) {
         <div>
           <Label htmlFor="s-whatsapp">WhatsApp number</Label>
           <Input id="s-whatsapp" name="whatsapp" type="tel" defaultValue={contact.whatsapp} maxLength={25} placeholder="Optional, with country code" />
+          <p className="mt-1 text-xs text-muted">Used for the website&apos;s WhatsApp chat links. If empty, the main phone number is used.</p>
         </div>
         <div>
           <Label htmlFor="s-messenger">Messenger (Facebook page)</Label>
           <Input id="s-messenger" name="messenger" defaultValue={contact.messenger} maxLength={80} placeholder="e.g. nrcedu or m.me/nrcedu" />
-          <p className="mt-1 text-xs text-muted">Optional. Left empty, the Facebook link from social links is used.</p>
+          <p className="mt-1 text-xs text-muted">Optional override. If empty, the Facebook page under Social links is used for Messenger.</p>
         </div>
       </div>
       <div>
@@ -102,7 +103,9 @@ export function SocialForm({ social, networks }: { social: SocialSettings; netwo
           </div>
         ))}
       </div>
-      <p className="text-sm text-muted">Leave a box empty to hide that network.</p>
+      <p className="text-sm text-muted">
+        Leave a box empty to hide that network. The Facebook page is also used for the website&apos;s Messenger chat button unless you set a different Messenger page under Contact details.
+      </p>
       <FormMessage state={state} />
       <SaveButton disabled={pending} className="justify-self-start">{pending ? "Saving…" : "Save social links"}</SaveButton>
     </form>

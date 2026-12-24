@@ -5,8 +5,9 @@ import { PageHero } from "@/components/site/page-hero";
 import { buttonStyles } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { IconTile } from "@/components/ui/icon";
+import { SocialIcons } from "@/components/site/social-icons";
 import { Section } from "@/components/ui/section";
-import { getSiteSettings, telHref } from "@/lib/settings";
+import { getSiteSettings, messengerHref, socialNetworks, telHref, whatsappHref } from "@/lib/settings";
 import { ContactForm } from "./contact-form";
 import { JsonLd } from "@/components/site/json-ld";
 import { breadcrumbLd, organizationId, organizationLd, pageMetadata } from "@/lib/seo";
@@ -21,6 +22,8 @@ export const metadata: Metadata = pageMetadata({
 export default async function ContactPage() {
   const settings = await getSiteSettings();
   const { contact } = settings;
+  const messenger = messengerHref(settings);
+  const whatsapp = contact.whatsapp || contact.phone;
   return (
     <main>
       <JsonLd
@@ -54,6 +57,25 @@ export default async function ContactPage() {
                   {contact.email}
                 </a>
               </div>
+            </Card>
+            <Card className="grid gap-4">
+              <div className="flex items-center gap-4">
+                <IconTile name="chat" color="emerald" className="shrink-0" />
+                <div>
+                  <h2 className="font-display font-bold">Message us</h2>
+                  <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    <a href={whatsappHref(whatsapp)} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">
+                      WhatsApp
+                    </a>
+                    {messenger && (
+                      <a href={messenger} target="_blank" rel="noopener noreferrer" className="text-brand-700 hover:underline">
+                        Facebook Messenger
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+              <SocialIcons social={settings.social} networks={socialNetworks} />
             </Card>
             <div className="bg-vivid rounded-3xl p-6 text-white shadow-xl shadow-brand-900/20">
               <h2 className="text-xl font-bold">Prefer to speak to a counsellor?</h2>

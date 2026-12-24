@@ -14,7 +14,7 @@ const lines = (items: NavItem[]) => items.map((item) => `${item.label} | ${item.
 export default function SettingsPage() {
   return (
     <>
-      <PageHeader title="Site settings" description="Contact details, social links, menus and the welcome popup shown across the website." />
+      <PageHeader title="Site settings" description="Control the contact details, social profiles, menus and welcome popup shown across the website." />
       <Suspense fallback={<Card tone="solid">Loading…</Card>}>
         <Settings />
       </Suspense>
